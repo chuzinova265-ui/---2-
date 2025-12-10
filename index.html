@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словарные слова - 2 класс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 #ffccd5;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ff69b4;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin: 0 10px;
+        }
+
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            font-size: 1.3rem;
+            color: #333;
+            border: 5px solid #ff69b4;
+            transition: opacity 0.5s, transform 0.5s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions.hidden {
+            opacity: 0;
+            transform: translateY(-20px);
+            height: 0;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            border: none;
+        }
+
+        .highlight {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        .card-container {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .card {
+            background-color: #ffccd5;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 8px solid #ffb6c1;
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.5s ease-out;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-counter {
+            font-size: 1.3rem;
+            color: #ff69b4;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .image-container {
+            margin: 20px 0;
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .word-image {
+            font-size: 8rem;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .option-btn {
+            background-color: #ff9a8b;
+            border: none;
+            border-radius: 20px;
+            padding: 18px 25px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 8px 0 #ff7a6b;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 0 #ff7a6b;
+        }
+
+        .option-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 0 #ff7a6b;
+        }
+
+        .option-btn.correct-selected {
+            background-color: #4CAF50;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.7);
+            animation: pulseGlow 1.5s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(76, 175, 80, 0.9); }
+            100% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.7); }
+        }
+
+        .remember-text {
+            font-size: 2rem;
+            color: #ff69b4;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: pulse 1s infinite;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px 30px;
+            border-radius: 20px;
+            display: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .next-word-btn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+            box-shadow: 0 8px 0 #ff1493;
+            font-family: 'Comic Neue', cursive;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .next-word-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 0 #ff1493;
+        }
+
+        .next-word-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 0 #ff1493;
+        }
+
+        .results-container {
+            display: none;
+            background-color: #ffccd5;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 8px solid #ffb6c1;
+            margin-top: 30px;
+            position: relative;
+            z-index: 10;
+            animation: cardAppear 0.5s ease-out;
+        }
+
+        .results-title {
+            font-size: 2.8rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .results-score {
+            font-size: 3.5rem;
+            color: #ff69b4;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .feedback {
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            background-color: #ff9a8b;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 8px 0 #ff7a6b;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 0 #ff7a6b;
+        }
+
+        .star {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @keyframes starFly {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .card {
+                padding: 30px 20px;
+                min-height: 450px;
+            }
+            
+            .word-image {
+                font-size: 6rem;
+            }
+            
+            .option-btn {
+                font-size: 1.5rem;
+                padding: 15px 20px;
+                min-width: 150px;
+            }
+            
+            .next-word-btn, .restart-btn {
+                font-size: 1.5rem;
+                padding: 15px 30px;
+            }
+            
+            .results-title {
+                font-size: 2.2rem;
+            }
+            
+            .results-score {
+                font-size: 2.8rem;
+            }
+            
+            .feedback {
+                font-size: 2rem;
+            }
+            
+            .options-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .option-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .instructions {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .word-image {
+                font-size: 5rem;
+            }
+            
+            .option-btn {
+                font-size: 1.3rem;
+            }
+            
+            .next-word-btn, .restart-btn {
+                font-size: 1.3rem;
+            }
+            
+            .card {
+                min-height: 400px;
+                padding: 25px 15px;
+            }
+            
+            .instructions {
+                font-size: 1rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Словарные слова - 2 класс ✨</h1>
+            <div class="subtitle">
+                Выбери правильное написание слова!
+                <span class="icon">🦄</span>
+            </div>
+        </div>
+        
+        <div class="instructions" id="instructions">
+            <p>👑 <span class="highlight">Выбери правильный вариант написания слова!</span> 👑</p>
+            <p>У тебя есть 2 попытки. После второй попытки появится подсказка "Запомни!"</p>
+            <p style="margin-top: 10px; font-size: 1.1rem;">Нажми на любой вариант ответа, чтобы начать игру!</p>
+        </div>
+        
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="question-counter" id="question-counter">Вопрос 1 из 43</div>
+                <div class="image-container">
+                    <div class="word-image" id="word-image">🚌</div>
+                </div>
+                <div class="options-container" id="options-container">
+                    <!-- Кнопки с вариантами ответов будут здесь -->
+                </div>
+                <div class="remember-text" id="remember-text">Запомни!</div>
+            </div>
+        </div>
+        
+        <button class="next-word-btn" id="next-word-btn">Следующее слово →</button>
+        
+        <div class="results-container" id="results-container">
+            <div class="results-title">🎉 Молодец! 🎉</div>
+            <div class="results-score" id="results-score">Вы ответили правильно на 0 из 43 вопросов</div>
+            <div class="feedback" id="feedback"></div>
+            <button class="restart-btn" id="restart-btn">✨ Начать заново ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // Массив карточек с правильными и неправильными вариантами и соответствующими эмодзи
+        const cards = [
+            { correct: "автобус", wrong1: "офтобус", wrong2: "афтобус", emoji: "🚌" },
+            { correct: "автомобиль", wrong1: "афтомабиль", wrong2: "автомабиль", emoji: "🚗" },
+            { correct: "аппетит", wrong1: "апитит", wrong2: "оппетит", emoji: "🍽️" },
+            { correct: "берег", wrong1: "бериг", wrong2: "берик", emoji: "🏖️" },
+            { correct: "берёза", wrong1: "бирёза", wrong2: "бероза", emoji: "🌳" },
+            { correct: "быстро", wrong1: "быстра", wrong2: "бистро", emoji: "⚡" },
+            { correct: "весело", wrong1: "весило", wrong2: "весела", emoji: "😄" },
+            { correct: "ветер", wrong1: "ветир", wrong2: "вэтер", emoji: "💨" },
+            { correct: "вокзал", wrong1: "вогзал", wrong2: "вакзал", emoji: "🚉" },
+            { correct: "воскресенье", wrong1: "васкресение", wrong2: "воскрисенье", emoji: "📅" },
+            { correct: "вторник", wrong1: "фторник", wrong2: "вторнек", emoji: "📅" },
+            { correct: "вчера", wrong1: "фчера", wrong2: "вчира", emoji: "📅" },
+            { correct: "вдруг", wrong1: "вдрук", wrong2: "фдруг", emoji: "🎭" },
+            { correct: "герой", wrong1: "гирой", wrong2: "гэрой", emoji: "🦸" },
+            { correct: "девочка", wrong1: "девачка", wrong2: "девочька", emoji: "👧" },
+            { correct: "дежурный", wrong1: "дижурный", wrong2: "дежюрный", emoji: "👮" },
+            { correct: "декабрь", wrong1: "дикабрь", wrong2: "декабырь", emoji: "❄️" },
+            { correct: "до свидания", wrong1: "досвидания", wrong2: "до сведанья", emoji: "👋" },
+            { correct: "дятел", wrong1: "дятил", wrong2: "дател", emoji: "🐦" },
+            { correct: "завтра", wrong1: "зафтра", wrong2: "завтро", emoji: "📅" },
+            { correct: "завтрак", wrong1: "зафтрак", wrong2: "завтрок", emoji: "🍳" },
+            { correct: "завод", wrong1: "зовод", wrong2: "завот", emoji: "🏭" },
+            { correct: "заря", wrong1: "зоря", wrong2: "зара", emoji: "🌅" },
+            { correct: "земляника", wrong1: "зимленика", wrong2: "земленика", emoji: "🍓" },
+            { correct: "здание", wrong1: "зданье", wrong2: "сдание", emoji: "🏢" },
+            { correct: "здравствуй", wrong1: "здраствуй", wrong2: "сдравствуй", emoji: "👋" },
+            { correct: "извините", wrong1: "извените", wrong2: "извинити", emoji: "🙏" },
+            { correct: "иней", wrong1: "иний", wrong2: "инэй", emoji: "❄️" },
+            { correct: "июнь", wrong1: "иунь", wrong2: "июн", emoji: "🌞" },
+            { correct: "июль", wrong1: "иуль", wrong2: "июл", emoji: "🌞" },
+            { correct: "каникулы", wrong1: "коникулы", wrong2: "каникула", emoji: "🎒" },
+            { correct: "капуста", wrong1: "копуста", wrong2: "капузта", emoji: "🥬" },
+            { correct: "квартира", wrong1: "квортира", wrong2: "квртира", emoji: "🏠" },
+            { correct: "картина", wrong1: "кортина", wrong2: "картна", emoji: "🖼️" },
+            { correct: "компьютер", wrong1: "кампютер", wrong2: "компьютир", emoji: "💻" },
+            { correct: "корзина", wrong1: "карзина", wrong2: "крзина", emoji: "🧺" },
+            { correct: "коньки", wrong1: "каньки", wrong2: "конки", emoji: "⛸️" },
+            { correct: "костюм", wrong1: "кастюм", wrong2: "костум", emoji: "👔" },
+            { correct: "машина", wrong1: "машина", wrong2: "машина", emoji: "🚙" },
+            { correct: "молоко", wrong1: "малоко", wrong2: "молако", emoji: "🥛" },
+            { correct: "мороз", wrong1: "мароз", wrong2: "морос", emoji: "🥶" },
+            { correct: "ноябрь", wrong1: "ноябырь", wrong2: "наябрь", emoji: "🍂" },
+            { correct: "ужин", wrong1: "ужен", wrong2: "ужын", emoji: "🍽️" }
+        ];
+
+        // Переменные для состояния игры
+        let currentCardIndex = 0;
+        let correctAnswers = 0;
+        let wrongAttempts = 0;
+        let gameEnded = false;
+        let gameStarted = false;
+
+        // Элементы DOM
+        const instructionsElement = document.getElementById('instructions');
+        const cardElement = document.getElementById('card');
+        const questionCounterElement = document.getElementById('question-counter');
+        const wordImageElement = document.getElementById('word-image');
+        const optionsContainerElement = document.getElementById('options-container');
+        const rememberTextElement = document.getElementById('remember-text');
+        const nextWordBtnElement = document.getElementById('next-word-btn');
+        const resultsContainerElement = document.getElementById('results-container');
+        const resultsScoreElement = document.getElementById('results-score');
+        const feedbackElement = document.getElementById('feedback');
+        const restartBtnElement = document.getElementById('restart-btn');
+
+        // Функция для перемешивания массива
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Функция для отображения текущей карточки
+        function displayCard() {
+            const card = cards[currentCardIndex];
+            questionCounterElement.textContent = `Вопрос ${currentCardIndex + 1} из ${cards.length}`;
+            wordImageElement.textContent = card.emoji;
+            
+            // Создаем массив вариантов ответов и перемешиваем его
+            const options = [
+                { text: card.correct, isCorrect: true },
+                { text: card.wrong1, isCorrect: false },
+                { text: card.wrong2, isCorrect: false }
+            ];
+            const shuffledOptions = shuffleArray([...options]);
+            
+            // Очищаем контейнер с вариантами ответов
+            optionsContainerElement.innerHTML = '';
+            wrongAttempts = 0;
+            rememberTextElement.style.display = 'none';
+            nextWordBtnElement.style.display = 'none';
+            
+            // Создаем кнопки для каждого варианта ответа
+            shuffledOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option.text;
+                button.dataset.correct = option.isCorrect;
+                
+                button.addEventListener('click', () => handleOptionClick(button, option.isCorrect));
+                
+                optionsContainerElement.appendChild(button);
+            });
+            
+            // Скрываем инструкцию при первом отображении карточки
+            if (!gameStarted) {
+                gameStarted = true;
+                setTimeout(() => {
+                    instructionsElement.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Обработчик клика по варианту ответа
+        function handleOptionClick(button, isCorrect) {
+            if (gameEnded) return;
+            
+            // Если ответ правильный
+            if (isCorrect) {
+                // Делаем все кнопки неактивными
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.cursor = 'not-allowed';
+                });
+                
+                // Скрываем все неправильные кнопки
+                document.querySelectorAll('.option-btn[data-correct="false"]').forEach(btn => {
+                    btn.style.display = 'none';
+                });
+                
+                // Делаем правильную кнопку зеленой
+                button.classList.add('correct-selected');
+                correctAnswers++;
+                
+                // Показываем слово "Запомни!" под правильной кнопкой
+                rememberTextElement.style.display = 'block';
+                
+                // Показываем кнопку "Следующее слово"
+                nextWordBtnElement.style.display = 'block';
+            } 
+            // Если ответ неправильный
+            else {
+                wrongAttempts++;
+                
+                // Если это вторая неправильная попытка
+                if (wrongAttempts >= 2) {
+                    // Делаем все кнопки неактивными
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.disabled = true;
+                        btn.style.cursor = 'not-allowed';
+                    });
+                    
+                    // Скрываем все неправильные кнопки
+                    document.querySelectorAll('.option-btn[data-correct="false"]').forEach(btn => {
+                        btn.style.display = 'none';
+                    });
+                    
+                    // Находим правильную кнопку и делаем ее зеленой
+                    document.querySelectorAll('.option-btn[data-correct="true"]').forEach(btn => {
+                        btn.classList.add('correct-selected');
+                    });
+                    
+                    // Показываем слово "Запомни!"
+                    rememberTextElement.style.display = 'block';
+                    
+                    // Показываем кнопку "Следующее слово"
+                    nextWordBtnElement.style.display = 'block';
+                }
+                
+                // Делаем кнопку неактивной после клика
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+
+        // Функция для перехода к следующему слову
+        function nextWord() {
+            currentCardIndex++;
+            
+            // Если это была последняя карточка, показываем результаты
+            if (currentCardIndex >= cards.length) {
+                gameEnded = true;
+                showResults();
+            } else {
+                // Иначе отображаем следующую карточку
+                displayCard();
+            }
+        }
+
+        // Функция для завершения игры и показа результатов
+        function showResults() {
+            resultsScoreElement.textContent = `Вы ответили правильно на ${correctAnswers} из ${cards.length} вопросов`;
+            
+            // Определяем фидбек в зависимости от результата
+            if (correctAnswers === cards.length) {
+                feedbackElement.textContent = "🎉 Так держать! Ты гений! 🎉";
+                feedbackElement.style.color = "#4CAF50";
+            } else if (correctAnswers >= cards.length * 0.7) {
+                feedbackElement.textContent = "👍 Отличный результат! Продолжай в том же духе!";
+                feedbackElement.style.color = "#ff69b4";
+            } else if (correctAnswers >= cards.length * 0.5) {
+                feedbackElement.textContent = "👏 Хорошо! Но можно лучше! Повтори слова еще раз!";
+                feedbackElement.style.color = "#ff9a8b";
+            } else {
+                feedbackElement.textContent = "📚 Выучи слова и попробуй еще раз! Ты сможешь!";
+                feedbackElement.style.color = "#ff1493";
+            }
+            
+            // Скрываем карточку и кнопку "Следующее слово"
+            cardElement.style.display = 'none';
+            nextWordBtnElement.style.display = 'none';
+            
+            // Показываем контейнер с результатами
+            resultsContainerElement.style.display = 'block';
+            
+            // Запускаем анимацию звездочек
+            createStars();
+        }
+
+        // Функция для создания анимации звездочек
+        function createStars() {
+            const starCount = 50;
+            const container = document.body;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '✨';
+                
+                // Случайная позиция появления (центр экрана)
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                
+                star.style.left = `${centerX}px`;
+                star.style.top = `${centerY}px`;
+                
+                // Случайное направление и расстояние
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 300 + Math.random() * 500;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                star.style.setProperty('--tx', `${tx}px`);
+                star.style.setProperty('--ty', `${ty}px`);
+                
+                // Случайный размер
+                const size = 1 + Math.random() * 2;
+                star.style.fontSize = `${size}rem`;
+                
+                // Случайная задержка анимации
+                const delay = Math.random() * 0.5;
+                
+                star.style.animation = `starFly 1.5s ease-out ${delay}s forwards`;
+                
+                container.appendChild(star);
+                
+                // Удаляем звездочку после завершения анимации
+                setTimeout(() => {
+                    if (star.parentNode) {
+                        star.parentNode.removeChild(star);
+                    }
+                }, 2000);
+            }
+        }
+
+        // Функция для перезапуска игры
+        function restartGame() {
+            currentCardIndex = 0;
+            correctAnswers = 0;
+            gameEnded = false;
+            gameStarted = false;
+            
+            // Показываем инструкцию
+            instructionsElement.classList.remove('hidden');
+            
+            // Скрываем контейнер с результатами
+            resultsContainerElement.style.display = 'none';
+            
+            // Показываем карточку
+            cardElement.style.display = 'flex';
+            
+            // Отображаем первую карточку
+            displayCard();
+        }
+
+        // Обработчик для кнопки "Следующее слово"
+        nextWordBtnElement.addEventListener('click', nextWord);
+
+        // Обработчик для кнопки "Начать заново"
+        restartBtnElement.addEventListener('click', restartGame);
+
+        // Инициализация игры - отображение первой карточки
+        displayCard();
+    </script>
+</body>
+</html>
